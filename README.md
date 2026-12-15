@@ -8,14 +8,15 @@ Continuity, but for everyone!
 - An Android phone
     - with Android 12 or higher
     - with Bluetooth Low Energy (BLE) advertising support
-    - with [Shizuku](https://shizuku.rikka.app/) installed and running
+    - with [Shizuku](https://shizuku.rikka.app/) or a Shizuku-compatible app (such as
+      [Shizako](https://github.com/cr1437/Shizako)) installed and running
 - [The client program](./pyclient) on a computer with Bluetooth Low Energy
   or [nRF Connect Mobile](https://www.nordicsemi.com/Products/Development-tools/nRF-Connect-for-mobile)
   on another BLE-capable phone
 
 ## Setup
 
-1. Install and set up [Shizuku](https://shizuku.rikka.app/)
+1. Install and set up [Shizuku](https://shizuku.rikka.app/) or a Shizuku-compatible app
 2. Install the EasySpot app
    from [GitHub Releases](https://github.com/GGORG0/EasySpot/releases/latest)
 3. Open the app and grant all permissions

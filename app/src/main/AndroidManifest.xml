@@ -13,6 +13,10 @@
 
     <queries>
         <package android:name="moe.shizuku.privileged.api" />
+        <!-- Any Shizuku API provider (Shizuku, Shizako, ...), see ShizukuUtils -->
+        <intent>
+            <action android:name="rikka.shizuku.intent.action.REQUEST_BINDER" />
+        </intent>
     </queries>
 
     <application

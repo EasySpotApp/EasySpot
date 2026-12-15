@@ -56,4 +56,5 @@ dependencies {
     implementation(libs.hiddenapibypass)
     ktlintRuleset(libs.ktlint.compose)
     implementation(libs.refine.runtime)
+    testImplementation(libs.junit)
 }
