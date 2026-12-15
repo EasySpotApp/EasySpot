@@ -127,22 +127,32 @@ data class ServiceState(
 
         companion object {
             fun isInstalled(context: Context): Boolean =
-                runCatching {
-                    context.packageManager
-                        .getApplicationInfo(ShizukuUtils.PACKAGE_NAME, 0)
-                        .enabled
-                }.getOrElse { false }
+                ShizukuUtils.getInstalledProviders(context).isNotEmpty()
 
             fun getState(context: Context): ShizukuState =
+                fromSignals(
+                    binderAlive = Shizuku.pingBinder(),
+                    permissionGranted = {
+                        Shizuku.checkSelfPermission() == PackageManager.PERMISSION_GRANTED
+                    },
+                    providerInstalled = { isInstalled(context) },
+                )
+
+            /**
+             * The binder is the source of truth: whichever app provides the Shizuku API
+             * (Shizuku, Shizako, ...) delivers it, so a live binder means the service is
+             * running. Installed providers only tell "not running" from "not installed".
+             */
+            internal fun fromSignals(
+                binderAlive: Boolean,
+                permissionGranted: () -> Boolean,
+                providerInstalled: () -> Boolean,
+            ): ShizukuState =
                 when {
-                    !isInstalled(context) -> NotInstalled
-
-                    !Shizuku.pingBinder() -> NotRunning
-
-                    Shizuku.checkSelfPermission()
-                        != PackageManager.PERMISSION_GRANTED -> NoPermission
-
-                    else -> Running
+                    binderAlive && permissionGranted() -> Running
+                    binderAlive -> NoPermission
+                    providerInstalled() -> NotRunning
+                    else -> NotInstalled
                 }
         }
     }
